@@ -66,7 +66,7 @@ int search(struct student recs[],int nor,int top,int bottom,int rno)
 		bottom = mid - 1;
 		  
 	if (top <= bottom)   // loop condition
-		search(recs,nor,top,bottom,rno);   // recursive call
+		return search(recs,nor,top,bottom,rno);   // recursive call
 	else
 		return -1;   // search unsuccessful, terminate recursion
 }

@@ -1,5 +1,6 @@
 // merge sort - here we are going to use 2 recursive fns. 1 for partitioning 2. for merging
 #include <stdio.h>
+#include <stdlib.h>
 #define SIZE 50
 
 // fn declarations

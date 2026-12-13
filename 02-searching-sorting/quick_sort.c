@@ -1,5 +1,6 @@
 // quick sort - implemented using recursion
 #include <stdio.h>
+#include <stdlib.h>
 #define SIZE 50
 
 // fn declarations

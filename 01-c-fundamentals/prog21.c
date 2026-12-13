@@ -8,7 +8,8 @@ int main()
 	char str[20];
 	int len;
 	printf("Enter a string :- ");
-	gets(str);
+	fgets(str, sizeof str, stdin);
+	str[strcspn(str, "\n")] = '\0';  // remove the newline that fgets() keeps
 	len = strlen(str);
 	printf("Length of given string is %d",len);
 	return 0;

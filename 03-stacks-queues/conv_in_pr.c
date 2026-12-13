@@ -1,6 +1,6 @@
 // Program to convert infix expression to prefix expression
 #include <stdio.h>
-#include <string.h>  // strlen(), strrev()
+#include <string.h>  // strlen()
 #define SIZE 20
 
 struct stack
@@ -15,6 +15,18 @@ char pop(struct stack *);
 int isempty(struct stack *);
 int priority(char);
 
+// strrev() is a Turbo C / MSVC extension, not standard C, so it is written out here
+char *str_reverse(char *s)
+{
+	for (size_t i = 0, j = strlen(s); j > i + 1; i++, j--)
+	{
+		char t = s[i];
+		s[i] = s[j - 1];
+		s[j - 1] = t;
+	}
+	return s;
+}
+
 int main()
 {
 	char infix[SIZE], prefix[SIZE], ch;
@@ -22,7 +34,8 @@ int main()
 	struct stack s;
 	s.top = -1;
 	printf("Enter the infix expression :- ");
-	gets(infix);
+	fgets(infix, sizeof infix, stdin);
+	infix[strcspn(infix, "\n")] = '\0';  // remove the newline that fgets() keeps
 	// read the infix expression R to L
 	for (i=strlen(infix)-1;i>=0;i--)  // Base for length of string is 1 but for position it is 0
 	{
@@ -68,7 +81,7 @@ int main()
 		j++;
 	}
 	prefix[j] = '\0';
-	printf("Prefix Expression is %s",strrev(prefix));
+	printf("Prefix Expression is %s",str_reverse(prefix));
 	return 0;
 } // end of main()
 

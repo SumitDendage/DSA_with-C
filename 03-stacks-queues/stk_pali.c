@@ -22,7 +22,8 @@ int main()
 	struct stack s;
 	s.top = -1;  // imp - initialse the stack
 	printf("Enter a word :- ");
-	gets(word);
+	fgets(word, sizeof word, stdin);
+	word[strcspn(word, "\n")] = '\0';  // remove the newline that fgets() keeps
 	// push 1 by 1 character from given word in stack s
 	for (i=0;word[i] != '\0';i++)    // condition can be  i < strlen(word)
 		push(&s,word[i]);

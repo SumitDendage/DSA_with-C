@@ -1,5 +1,6 @@
 // Program for conversion of Infix Expression to Postfix Expression
 #include <stdio.h>
+#include <string.h>  // strcspn()
 #define SIZE 30
 
 struct stack
@@ -21,7 +22,8 @@ int main()
 	int i, j = 0;  // var i to move in infix string whereas j to move in postfix string
 	s.top = -1;  // stack is initialised
 	printf("Enter the infix expression :- ");
-	gets(infix);
+	fgets(infix, sizeof infix, stdin);
+	infix[strcspn(infix, "\n")] = '\0';  // remove the newline that fgets() keeps
 	// analyse 1 by 1 character from infix string
 	for (i=0;infix[i] != '\0';i++)
 	{

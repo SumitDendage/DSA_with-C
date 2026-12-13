@@ -4,6 +4,8 @@ Programs and study notes covering C fundamentals and classic data structures and
 
 ![C](https://img.shields.io/badge/Language-C-A8B9CC?logo=c&logoColor=black)
 ![Programs](https://img.shields.io/badge/programs-60%2B-blue)
+[![CI](https://github.com/SumitDendage/DSA_with-C/actions/workflows/ci.yml/badge.svg)](https://github.com/SumitDendage/DSA_with-C/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 ## Contents
 
@@ -66,7 +68,7 @@ cd DSA_with-C
 gcc 02-searching-sorting/quick_sort.c -o quick_sort && ./quick_sort
 ```
 
-Some string examples use `gets`, `strupr` and `strrev`, which are available in Turbo C / MinGW but not in standard glibc; compile those with MinGW or Dev-C++ on Windows.
+Every program is standard C11 and builds with GCC, Clang or MinGW; CI compiles all of them on each push. String input uses `fgets()` (the old `gets()` was removed from C11 because it can overflow the buffer), and the `strupr()`/`strrev()` examples include portable versions of those Turbo C functions.
 
 ## Author
 

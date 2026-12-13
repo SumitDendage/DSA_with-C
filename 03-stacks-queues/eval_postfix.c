@@ -1,5 +1,6 @@
 // Evaluation of Postfix Expression
 #include <stdio.h>
+#include <string.h>  // strcspn()
 #include <math.h>  // to calculate power value
 #define SIZE 20
 
@@ -21,7 +22,8 @@ int main()
 	int i, val_opd, op1, op2;
 	s.top = -1;
 	printf("Enter the postfix expression :- ");
-	gets(postfix);
+	fgets(postfix, sizeof postfix, stdin);
+	postfix[strcspn(postfix, "\n")] = '\0';  // remove the newline that fgets() keeps
 	// analyse each character from postfix expression
 	for (i=0;postfix[i] != '\0';i++)
 	{

@@ -22,7 +22,8 @@ int main()
 	struct stack s;
 	s.top = -1;
 	printf("Enter the prefix expression :- ");
-	gets(prefix);
+	fgets(prefix, sizeof prefix, stdin);
+	prefix[strcspn(prefix, "\n")] = '\0';  // remove the newline that fgets() keeps
 	// read the expression from L to R & accept values for operands
 	for (i=0;prefix[i] != '\0';i++)
 	{

@@ -6,9 +6,11 @@ int main()
 {
 	char src[20], tgt[20];
 	printf("Enter source string :- ");
-	gets(src);
+	fgets(src, sizeof src, stdin);
+	src[strcspn(src, "\n")] = '\0';  // remove the newline that fgets() keeps
 	printf("Enter target string :- ");
-	gets(tgt);
+	fgets(tgt, sizeof tgt, stdin);
+	tgt[strcspn(tgt, "\n")] = '\0';  // remove the newline that fgets() keeps
 	//tgt = src;  // error, string is not a basic type like char, float, int, etc. but a derived
 				// type i.e. array & arrays do not support operators like =, ==, <, >, etc.
 				// So we need to use special fns

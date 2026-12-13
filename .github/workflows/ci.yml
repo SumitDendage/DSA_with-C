@@ -1,0 +1,23 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    name: Every program compiles
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile with GCC
+        run: |
+          status=0
+          while IFS= read -r -d '' f; do
+            case "$f" in
+              *.cpp) compiler="g++ -std=c++17" ;;
+              *) compiler="gcc -std=c11" ;;
+            esac
+            if $compiler -w "$f" -o /tmp/program -lm; then echo "ok   $f"; else echo "FAIL $f"; status=1; fi
+          done < <(git ls-files -z '*.c' '*.cpp')
+          exit $status
